@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ClinicHub - Find Trusted Clinics</title>
+  <style>
+    :root {
+      --primary: #4361ee;
+      --light: #f8f9fa;
+      --dark: #212529;
+      --gray: #6c757d;
+      --white: #ffffff;
+      --shadow: 0 4px 12px rgba(0,0,0,0.08);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background-color: var(--light);
+      color: var(--dark);
+      line-height: 1.6;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 15px;
+    }
+
+    header {
+      background: var(--white);
+      box-shadow: var(--shadow);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 0;
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: bold;
+      color: var(--primary);
+    }
+
+    .lang-toggle {
+      background: var(--primary);
+      color: white;
+      border: none;
+      padding: 0.4rem 1rem;
+      border-radius: 20px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #4361ee 0%, #3a0ca3 100%);
+      color: white;
+      padding: 4rem 0;
+      text-align: center;
+    }
+
+    .hero h1 {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .hero p {
+      font-size: 1.1rem;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    .promo-banner {
+      background: #e0e0ff;
+      padding: 1.5rem;
+      text-align: center;
+      margin: 2rem 0;
+      border-radius: 10px;
+      font-weight: bold;
+      color: #2a2a8e;
+    }
+
+    .section-title {
+      text-align: center;
+      margin: 2.5rem 0 1.5rem;
+      font-size: 1.8rem;
+    }
+
+    .categories {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .category-btn {
+      padding: 0.5rem 1.2rem;
+      background: var(--white);
+      border: 1px solid #ddd;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .category-btn:hover, .category-btn.active {
+      background: var(--primary);
+      color: white;
+    }
+
+    .clinics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 2rem;
+      margin-bottom: 3rem;
+    }
+
+    .clinic-card {
+      background: var(--white);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      transition: transform 0.3s;
+    }
+
+    .clinic-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .clinic-img {
+      height: 160px;
+      background-color: #e9ecef;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gray);
+      font-weight: bold;
+    }
+
+    .clinic-info {
+      padding: 1.2rem;
+    }
+
+    .clinic-info h3 {
+      margin-bottom: 0.5rem;
+      color: var(--dark);
+    }
+
+    .clinic-info p {
+      color: var(--gray);
+      font-size: 0.95rem;
+      margin-bottom: 1rem;
+    }
+
+    .clinic-actions {
+      display: flex;
+      gap: 0.8rem;
+    }
+
+    .btn {
+      padding: 0.5rem 1rem;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: 600;
+      display: inline-block;
+      text-align: center;
+      flex: 1;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: white;
+    }
+
+    .btn-whatsapp {
+      background: #25D366;
+      color: white;
+    }
+
+    footer {
+      background: var(--dark);
+      color: white;
+      text-align: center;
+      padding: 2rem 0;
+      margin-top: 2rem;
+    }
+
+    @media (max-width: 600px) {
+      .navbar {
+        flex-direction: column;
+        gap: 1rem;
+      }
+      .hero h1 {
+        font-size: 2rem;
+      }
+      .clinic-actions {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="container">
+      <nav class="navbar">
+        <div class="logo" id="logo">ClinicHub</div>
+        <button class="lang-toggle" id="langToggle">العربية</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container">
+      <h1 id="heroTitle">Find & Connect with Top Clinics</h1>
+      <p id="heroDesc">Discover trusted healthcare providers near you. Book directly via their website or WhatsApp.</p>
+    </div>
+  </section>
+
+  <!-- Promo Banner -->
+  <div class="container">
+    <div class="promo-banner" id="promoBanner">
+      🎉 Special Offer: Free Consultation at Al-Noor Dental Clinic This Week!
+    </div>
+  </div>
+
+  <!-- Categories -->
+  <div class="container">
+    <h2 class="section-title" id="categoriesTitle">Browse by Category</h2>
+    <div class="categories" id="categoriesContainer">
+      <!-- Filled by JS -->
+    </div>
+  </div>
+
+  <!-- Clinics Grid -->
+  <div class="container">
+    <h2 class="section-title" id="clinicsTitle">Featured Clinics</h2>
+    <div class="clinics-grid" id="clinicsGrid">
+      <!-- Filled by JS -->
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <p>&copy; 2026 ClinicHub. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    // Language toggle
+    const translations = {
+      en: {
+        logo: "ClinicHub",
+        heroTitle: "Find & Connect with Top Clinics",
+        heroDesc: "Discover trusted healthcare providers near you. Book directly via their website or WhatsApp.",
+        promoBanner: "🎉 Special Offer: Free Consultation at Al-Noor Dental Clinic This Week!",
+        categoriesTitle: "Browse by Category",
+        clinicsTitle: "Featured Clinics",
+        viewWebsite: "Visit Website",
+        contactWhatsapp: "WhatsApp",
+        categories: ["Dental", "Dermatology", "General Practice", "Pediatrics"]
+      },
+      ar: {
+        logo: "كلينك هب",
+        heroTitle: "ابحث واتصل بأفضل العيادات",
+        heroDesc: "اكتشف مقدمي الرعاية الصحية الموثوقين بالقرب منك. احجز مباشرة عبر موقعهم أو واتساب.",
+        promoBanner: "🎉 عرض خاص: استشارة مجانية في عيادة النور للأسنان هذا الأسبوع!",
+        categoriesTitle: "تصفح حسب التصنيف",
+        clinicsTitle: "العيادات المميزة",
+        viewWebsite: "زيارة الموقع",
+        contactWhatsapp: "واتساب",
+        categories: ["طب الأسنان", "الأمراض الجلدية", "الطب العام", "طب الأطفال"]
+      }
+    };
+
+    let currentLang = 'en';
+    const langToggle = document.getElementById('langToggle');
+    const rtlLanguages = ['ar'];
+
+    function updateUI(lang) {
+      currentLang = lang;
+      document.documentElement.lang = lang;
+      document.documentElement.dir = rtlLanguages.includes(lang) ? 'rtl' : 'ltr';
+
+      document.getElementById('logo').textContent = translations[lang].logo;
+      document.getElementById('heroTitle').textContent = translations[lang].heroTitle;
+      document.getElementById('heroDesc').textContent = translations[lang].heroDesc;
+      document.getElementById('promoBanner').textContent = translations[lang].promoBanner;
+      document.getElementById('categoriesTitle').textContent = translations[lang].categoriesTitle;
+      document.getElementById('clinicsTitle').textContent = translations[lang].clinicsTitle;
+
+      langToggle.textContent = lang === 'en' ? 'العربية' : 'English';
+
+      renderCategories();
+      renderClinics();
+    }
+
+    langToggle.addEventListener('click', () => {
+      updateUI(currentLang === 'en' ? 'ar' : 'en');
+    });
+
+    // Dummy clinic data (bilingual)
+    const clinics = [
+      {
+        id: 1,
+        name: { en: "Al-Noor Dental Clinic", ar: "عيادة النور للأسنان" },
+        category: "Dental",
+        description: { 
+          en: "Premium dental care with modern equipment and certified specialists.", 
+          ar: "رعاية أسنان متميزة بمعدات حديثة وأطباء معتمدين." 
+        },
+        website: "https://example.com/clinic1",
+        whatsapp: "https://wa.me/971501234567"
+      },
+      {
+        id: 2,
+        name: { en: "Glow Skin Center", ar: "مركز جلو للبشرة" },
+        category: "Dermatology",
+        description: { 
+          en: "Specialized in acne, anti-aging, and laser treatments.", 
+          ar: "متخصصون في علاج حب الشباب، مضاد الشيخوخة، والعلاج بالليزر." 
+        },
+        website: "https://example.com/clinic2",
+        whatsapp: "https://wa.me/971509876543"
+      },
+      {
+        id: 3,
+        name: { en: "City General Practice", ar: "عيادة المدينة العامة" },
+        category: "General Practice",
+        description: { 
+          en: "Family doctor services for all ages with home visits available.", 
+          ar: "خدمات طبيب عائلي لجميع الأعمار مع إمكانية الزيارات المنزلية." 
+        },
+        website: "https://example.com/clinic3",
+        whatsapp: "https://wa.me/971521122334"
+      },
+      {
+        id: 4,
+        name: { en: "Little Angels Pediatrics", ar: "عيادة الملائكة الصغار" },
+        category: "Pediatrics",
+        description: { 
+          en: "Child-friendly pediatric care with vaccination and nutrition plans.", 
+          ar: "رعاية أطفال ودودة مع برامج تطعيم وتغذية." 
+        },
+        website: "https://example.com/clinic4",
+        whatsapp: "https://wa.me/971567788990"
+      }
+    ];
+
+    const categories = translations.en.categories;
+
+    // Render categories
+    function renderCategories() {
+      const container = document.getElementById('categoriesContainer');
+      container.innerHTML = '';
+      categories.forEach(cat => {
+        const btn = document.createElement('button');
+        btn.className = 'category-btn';
+        btn.textContent = translations[currentLang].categories[categories.indexOf(cat)];
+        btn.onclick = () => filterClinicsByCategory(cat);
+        container.appendChild(btn);
+      });
+    }
+
+    // Render clinics
+    function renderClinics(category = null) {
+      const container = document.getElementById('clinicsGrid');
+      container.innerHTML = '';
+
+      const filtered = category 
+        ? clinics.filter(c => c.category === category)
+        : clinics;
+
+      filtered.forEach(clinic => {
+        const card = document.createElement('div');
+        card.className = 'clinic-card';
+        card.innerHTML = `
+          <div class="clinic-img">Clinic Image</div>
+          <div class="clinic-info">
+            <h3>${clinic.name[currentLang]}</h3>
+            <p>${clinic.description[currentLang]}</p>
+            <div class="clinic-actions">
+              <a href="${clinic.website}" target="_blank" class="btn btn-primary">${translations[currentLang].viewWebsite}</a>
+              <a href="${clinic.whatsapp}" target="_blank" class="btn btn-whatsapp">${translations[currentLang].contactWhatsapp}</a>
+            </div>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function filterClinicsByCategory(cat) {
+      renderClinics(cat);
+      // Optional: highlight active button
+      document.querySelectorAll('.category-btn').forEach(btn => btn.classList.remove('active'));
+      event.target.classList.add('active');
+    }
+
+    // Initialize
+    updateUI('en');
+  </script>
+</body>
+</html>
